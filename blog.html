@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | ABU RIMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght=300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cursor"></div><div class="cursor-glow"></div>
+    <nav>
+        <div class="nav-container"><div class="logo">ABU RIMA</div>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-crown"></i> About</a></li>
+                <li><a href="services.html"><i class="fas fa-gem"></i> Services</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a></li>
+                <li><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="layout" style="margin-top: 50px;">
+        <aside class="sidebar"><h3>Press</h3><p style="font-size:0.85rem; color:#aaa;">Featured in Vogue and Forbes Luxury.</p></aside>
+        <main class="main-content">
+            <h2>Jewellery Insights & News</h2>
+            <article style="background:#0a0a0a; padding:25px; border:1px solid var(--border);">
+                <h3 style="color:var(--gold); margin-bottom:10px; font-family:'Cinzel'">How to Care for Diamonds</h3>
+                <p style="color:#aaa; font-size:0.9rem;">Discover the expert secrets to preserving the deep royal glow of your high jewellery pieces...</p>
+            </article>
+        </main>
+        <aside class="sidebar"><h3>Archive</h3><p style="font-size:0.85rem; color:#aaa;">Read our previous editions from 2025.</p></aside>
+    </div>
+    <footer><p>©️ 2026 ABU RIMA JEWELLERY</p></footer>
+    <script>
+        const cursor = document.querySelector('.cursor'); const glow = document.querySelector('.cursor-glow');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+    </script>
+</body>
+</html>

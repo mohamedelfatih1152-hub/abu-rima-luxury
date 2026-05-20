@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ABU RIMA</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght=300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-glow"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ABU RIMA</div>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-crown"></i> About</a></li>
+                <li><a href="services.html"><i class="fas fa-gem"></i> Services</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a></li>
+                <li><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="layout" style="margin-top: 50px;">
+        <aside class="sidebar">
+            <h3>Our History</h3>
+            <p style="font-size:0.85rem; color:#aaa; line-height:1.6;">Established in 2010, bringing elite craftsmanship to the world of fine high jewellery.</p>
+        </aside>
+
+        <main class="main-content">
+            <h2>The House of ABU RIMA</h2>
+            <p style="line-height:2; color:#bbb;">Our artisans blend traditional heritage with modern aesthetics, ensuring that each piece tells a story of prestige, power, and timeless elegance.</p>
+            <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1200" alt="About Legacy">
+        </main>
+
+        <aside class="sidebar">
+            <h3>Accreditation</h3>
+            <p style="font-size:0.85rem; color:#aaa;">100% Certified GIA Diamonds.</p>
+        </aside>
+    </div>
+
+    <footer>
+        <p>©️ 2026 ABU RIMA JEWELLERY — Crafted Beyond Eternity</p>
+    </footer>
+
+    <script>
+        const cursor = document.querySelector('.cursor');
+        const glow = document.querySelector('.cursor-glow');
+
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>

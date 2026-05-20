@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABU RIMA | Luxury Jewellery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================
+           ROOT & RESET
+        ========================= */
+        :root{
+            --gold:#D4AF37;
+            --dark:#050505;
+            --soft:#111111;
+            --white:#f5f5f5;
+            --border:rgba(212,175,55,0.15);
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:var(--dark);
+            color:white;
+            font-family:'Montserrat', sans-serif;
+            overflow-x:hidden;
+            padding-top: 80px;
+        }
+
+        /* =========================
+           CURSOR
+        ========================= */
+        .cursor{
+            width:18px;
+            height:18px;
+            border:2px solid var(--gold);
+            border-radius:50%;
+            position:fixed;
+            transform:translate(-50%, -50%);
+            pointer-events:none;
+            z-index:99999;
+            box-shadow: 0 0 15px rgba(212,175,55,0.8), 0 0 35px rgba(212,175,55,0.4);
+        }
+
+        .cursor-glow{
+            width:40px;
+            height:40px;
+            background:rgba(212,175,55,0.15);
+            border-radius:50%;
+            position:fixed;
+            transform:translate(-50%, -50%);
+            pointer-events:none;
+            z-index:99998;
+        }
+
+        /* =========================
+           NAVBAR (Minimum 8 Pages linked)
+        ========================= */
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            z-index:999;
+            background:rgba(0,0,0,0.85);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--border);
+        }
+
+        nav .nav-container {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        nav ul{
+            display:flex;
+            gap: 15px;
+            list-style:none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            transition:0.4s;
+            font-size: 0.9rem;
+            letter-spacing:1px;
+            position:relative;
+        }
+
+        nav ul li a i{
+            color:var(--gold);
+            margin-right:4px;
+        }
+
+        nav ul li a::after{
+            content:'';
+            position:absolute;
+            left:0;
+            bottom:-5px;
+            width:0%;
+            height:1px;
+            background:var(--gold);
+            transition:0.4s;
+        }
+
+        nav ul li a:hover, nav ul li a:hover i{
+            color:var(--gold);
+        }
+
+        nav ul li a:hover::after{
+            width:100%;
+        }
+
+        /* =========================
+           HERO / HEADER BANNER
+        ========================= */
+        .hero{
+            position:relative;
+            height:65vh;
+            overflow:hidden;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+
+        .hero img{
+            position:absolute;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            filter:brightness(30%);
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            width:100%;
+            height:100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.8));
+        }
+
+        .hero-content{
+            position:relative;
+            z-index:2;
+            animation:fadeUp 1.5s ease;
+        }
+
+        .hero-content h1{
+            font-family:'Cinzel', serif;
+            font-size:4.5rem;
+            letter-spacing:10px;
+            color:var(--gold);
+            text-shadow: 0 0 10px rgba(212,175,55,0.6);
+            margin-bottom:15px;
+        }
+
+        .hero-content p{
+            font-size:1.1rem;
+            color:#ddd;
+            letter-spacing:4px;
+        }
+
+        /* =========================
+           REQUIRED GRID LAYOUT (3 Columns)
+        ========================= */
+        .layout{
+            display:grid;
+            grid-template-columns:240px 1fr 240px;
+            gap:30px;
+            padding:60px 5%;
+            max-width:1400px;
+            margin:auto;
+        }
+
+        /* SIDEBARS */
+        .sidebar{
+            background:linear-gradient(145deg,#0b0b0b,#141414);
+            border:1px solid var(--border);
+            padding:20px;
+            height:fit-content;
+        }
+
+        .sidebar h3{
+            color:var(--gold);
+            font-family:'Cinzel', serif;
+            margin-bottom:20px;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .sidebar ul li{
+            margin-bottom:15px;
+            font-size: 0.9rem;
+        }
+
+        .sidebar ul li a {
+            color:#bbb;
+            transition:0.3s;
+        }
+
+        .sidebar ul li a:hover{
+            color:var(--gold);
+            padding-left: 5px;
+        }
+
+        .sidebar .update-item {
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #aaa;
+            border-bottom: 1px dashed rgba(212,175,55,0.1);
+            padding-bottom: 10px;
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .main-content h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* ABOUT */
+        .about-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-block img {
+            width: 100%;
+            border: 1px solid var(--border);
+        }
+
+        /* CARDS GRID */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:#0d0d0d;
+            border:1px solid var(--border);
+            padding:30px 20px;
+            text-align:center;
+            transition:0.4s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 20px rgba(212,175,55,0.15);
+        }
+
+        .card i{
+            color:var(--gold);
+            font-size:2rem;
+            margin-bottom:15px;
+        }
+
+        /* GALLERY GRID */
+        .gallery{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:15px;
+        }
+
+        .gallery img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            border:1px solid var(--border);
+            transition:0.4s;
+        }
+
+        .gallery img:hover{
+            transform: scale(1.02);
+        }
+
+        /* REQUIRED ELEMENTS: TABLE */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+            font-size: 0.9rem;
+        }
+
+        table th, table td{
+            padding:12px;
+            border:1px solid var(--border);
+            text-align:left;
+        }
+
+        table th{
+            background:var(--soft);
+            color:var(--gold);
+            font-family: 'Cinzel', serif;
+        }
+
+        /* REQUIRED ELEMENTS: FORM */
+        form{
+            display:grid;
+            gap:15px;
+            margin-top:15px;
+        }
+
+        input, textarea, select{
+            width:100%;
+            padding:12px;
+            background:#0f0f0f;
+            border:1px solid var(--border);
+            color:white;
+            outline:none;
+            font-family: inherit;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            background:var(--gold);
+            color:black;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.4s;
+            letter-spacing: 1px;
+        }
+
+        button:hover{
+            box-shadow:0 0 15px rgba(212,175,55,0.4);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+        footer{
+            padding:40px;
+            text-align:center;
+            color:#777;
+            border-top:1px solid var(--border);
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp{
+            from{ opacity:0; transform:translateY(30px); }
+            to{ opacity:1; transform:translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1200px){
+            .layout{ grid-template-columns: 1fr; }
+            .sidebar { display: block; } /* تترتب عمودياً بدلاً من الاختفاء */
+        }
+        @media(max-width:768px){
+            nav .nav-container { flex-direction: column; gap: 15px; }
+            .hero-content h1{ font-size:2.8rem; }
+            .about-block { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-glow"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ABU RIMA</div>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-crown"></i> About</a></li>
+                <li><a href="services.html"><i class="fas fa-gem"></i> Services</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a></li>
+                <li><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1920&auto=format&fit=crop" alt="Luxury Banner">
+        <div class="hero-content">
+            <h1>ABU RIMA</h1>
+            <p>Rare Diamonds — Timeless Luxury</p>
+        </div>
+    </section>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#"><i class="fas fa-chevron-right" style="color:var(--gold); font-size:0.8rem; margin-right:5px;"></i> Royal Rings</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="color:var(--gold); font-size:0.8rem; margin-right:5px;"></i> Diamond Necklaces</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="color:var(--gold); font-size:0.8rem; margin-right:5px;"></i> Luxury Watches</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="color:var(--gold); font-size:0.8rem; margin-right:5px;"></i> Bespoke Bracelets</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            
+            <div class="about-section">
+                <h2>Our Legacy</h2>
+                <div class="about-block">
+                    <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1200&auto=format&fit=crop" alt="Legacy">
+                    <div>
+                        <p style="line-height:1.8; color:#bbb; margin-bottom:15px;">
+                            ABU RIMA represents timeless luxury and royal craftsmanship. Every masterpiece is handcrafted using exceptional diamonds selected from the world's finest mines.
+                        </p>
+                        <p style="line-height:1.8; color:#bbb;">
+                            We create jewellery experiences inspired by elegance, heritage, and the brilliance of eternal beauty.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2>Our Commitments</h2>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fas fa-gem"></i>
+                        <h3>Rare Diamonds</h3>
+                        <p>Hand-selected diamonds with unmatched brilliance.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-crown"></i>
+                        <h3>Royal Luxury</h3>
+                        <p>Inspired by timeless royal elegance and modern prestige.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-ring"></i>
+                        <h3>Bespoke Art</h3>
+                        <p>Exclusive custom masterpieces designed uniquely for you.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <h2>The Showcase</h2>
+                <div class="gallery">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1200&auto=format&fit=crop" alt="Jewellery 1">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop" alt="Jewellery 2">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=1200&auto=format&fit=crop" alt="Jewellery 3">
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h2>Collection Overview</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Collection</th>
+                            <th>Material</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Eternal Crown</td>
+                            <td>24K Gold & Round Diamond</td>
+                            <td style="color: var(--gold)">In Stock</td>
+                        </tr>
+                        <tr>
+                            <td>Royal Heritage</td>
+                            <td>Platinum & Blue Sapphire</td>
+                            <td style="color: var(--gold)">Bespoke Only</td>
+                        </tr>
+                        <tr>
+                            <td>Imperial Glow</td>
+                            <td>18K Rose Gold & Emerald</td>
+                            <td style="color: var(--gold)">In Stock</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-section">
+                <h2>Book a Royal Consultation</h2>
+                <form action="#" method="POST">
+                    <input type="text" placeholder="Your Full Name" required>
+                    <input type="email" placeholder="Your Email Address" required>
+                    <select required>
+                        <option value="" disabled selected>Select Interest</option>
+                        <option value="custom">Bespoke Ring Design</option>
+                        <option value="viewing">Private Collection Viewing</option>
+                        <option value="diamond">Diamond Consultation</option>
+                    </select>
+                    <textarea placeholder="Special Preferences or Requests..."></textarea>
+                    <button type="submit">Request VIP Appointment</button>
+                </form>
+            </div>
+
+        </main>
+
+        <aside class="sidebar">
+            <h3>Latest Updates</h3>
+            <div class="update-item">
+                <strong style="color:var(--gold)">New Season:</strong> The Imperial Emerald collection drops next week.
+            </div>
+            <div class="update-item">
+                <strong style="color:var(--gold)">Exposition:</strong> Visit our booth at the Paris Luxury Exhibition.
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>©️ 2026 ABU RIMA JEWELLERY — Crafted Beyond Eternity</p>
+    </footer>
+
+    <script>
+        const cursor = document.querySelector('.cursor');
+        const glow = document.querySelector('.cursor-glow');
+
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>
